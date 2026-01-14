@@ -263,7 +263,7 @@ pub struct ResolvedEtherscanConfig {
 impl ResolvedEtherscanConfig {
     /// Creates a new instance using the api key and chain
     pub fn create(api_key: impl Into<String>, chain: impl Into<Chain>) -> Option<Self> {
-        let chain = chain.into();
+        let chain = Chain::from_id(chain.into().id());
         let (api_url, browser_url) = chain.etherscan_urls()?;
         Some(Self {
             api_url: api_url.to_string(),
